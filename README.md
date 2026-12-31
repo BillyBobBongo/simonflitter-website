@@ -12,6 +12,7 @@ Everything served lives in `public/`:
 - `assets/glasses.svg` is the glasses, used as a CSS mask so they take the text colour
 - `assets/agave.svg` is the agavetequilana.com favicon, used on the link card
 - `favicon.svg` and `apple-touch-icon.png` are made from the glasses
+- `og.png` is the 1200×630 link preview for social sharing: the glasses on the page background
 
 The glasses combine the top-left frame from Adobe Stock 345560534 with the arms from the 2013 artwork, traced to a single SVG.
 

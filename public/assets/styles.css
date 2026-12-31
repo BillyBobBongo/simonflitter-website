@@ -39,6 +39,7 @@ main {
   padding: 12vh clamp(16px, 6vw, 96px) 0;
   max-width: 72rem;
   width: 100%;
+  min-width: 0;
   margin: 0 auto;
 }
 
@@ -63,13 +64,15 @@ p {
 
 a { color: var(--fg); }
 
-/* Link card: icon, name and one line, nothing else */
+/* Link card: icon, name and one line, nothing else.
+   Spacing is capped by the screen width so enlarged text on a narrow screen
+   doesn't squeeze the name; at normal text sizes the caps never kick in. */
 .card {
   display: inline-flex;
   align-items: center;
-  gap: 1rem;
+  gap: min(1rem, 5vw);
   margin-top: 1.25rem;
-  padding: 0.875rem 1.25rem 0.875rem 0.875rem;
+  padding: min(0.875rem, 4.375vw) min(1.25rem, 6.25vw) min(0.875rem, 4.375vw) min(0.875rem, 4.375vw);
   max-width: 100%;
   border: 1px solid var(--rule);
   border-radius: 14px;
@@ -79,9 +82,11 @@ a { color: var(--fg); }
 }
 .card:hover, .card:focus-visible { background: var(--hover); border-color: var(--muted); }
 .card img { width: 40px; height: 40px; flex: none; }
+/* Let the text shrink and break at very large text sizes instead of widening the page */
+.card > span:not(.arrow) { min-width: 0; overflow-wrap: break-word; }
 .card strong { display: block; font-size: var(--body); font-weight: 600; letter-spacing: -0.01em; }
 .card small { display: block; font-size: calc(var(--body) * 0.875); color: var(--muted); }
-.card .arrow { margin-left: 0.5rem; color: var(--muted); transition: transform 0.2s ease; }
+.card .arrow { flex: none; margin-left: min(0.5rem, 2.5vw); color: var(--muted); transition: transform 0.2s ease; }
 .card:hover .arrow { transform: translateX(3px); }
 
 /* The glasses peek up from the bottom edge and pop up on hover */
@@ -107,10 +112,10 @@ a { color: var(--fg); }
 
 .peek:hover .glasses { transform: translateY(0); }
 
-/* 404: the glasses come up further and look around for the missing page */
+/* 404: the glasses come up further, look around twice for the missing page, then settle */
 .peek.searching .glasses {
   transform: translateY(22%);
-  animation: look 6s ease-in-out infinite;
+  animation: look 6s ease-in-out 2;
 }
 
 @keyframes look {
